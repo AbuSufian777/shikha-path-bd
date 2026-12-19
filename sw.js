@@ -1,5 +1,5 @@
 // Offline cache. Bump the version when files change so old copies are dropped.
-const CACHE = 'shikha-path-bd-v2';
+const CACHE = 'shikha-path-bd-v3';
 const FILES = ['.', 'index.html', 'app.js', 'manifest.webmanifest', 'icon.svg',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
