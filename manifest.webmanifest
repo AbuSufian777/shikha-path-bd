@@ -1,16 +1,43 @@
 {
-  "name": "Shikha Path BD",
-  "short_name": "Shikha Path BD",
-  "start_url": ".",
-  "display": "standalone",
-  "background_color": "#fff5f5",
-  "theme_color": "#d7263d",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+    "background_color": "#fff5f5",
+    "categories": [
+        "education",
+        "productivity"
+    ],
+    "description": "Free SSC/HSC pathway planner for Bangladeshi students: subjects, GPA helper, study routine, roadmap and deadlines, in Bangla and English. Works offline.",
+    "dir": "ltr",
+    "display": "standalone",
+    "icons": [
+        {
+            "purpose": "any",
+            "sizes": "any",
+            "src": "icon.svg",
+            "type": "image/svg+xml"
+        },
+        {
+            "purpose": "any",
+            "sizes": "192x192",
+            "src": "icon-192.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "any",
+            "sizes": "512x512",
+            "src": "icon-512.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "maskable",
+            "sizes": "512x512",
+            "src": "icon-maskable-512.png",
+            "type": "image/png"
+        }
+    ],
+    "id": ".",
+    "lang": "en",
+    "name": "Shikha Path BD",
+    "scope": ".",
+    "short_name": "Shikha Path",
+    "start_url": ".",
+    "theme_color": "#c21833"
 }

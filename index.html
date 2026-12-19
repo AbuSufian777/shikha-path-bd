@@ -1,44 +1,196 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#d7263d"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shikha Path BD</title><meta name="description" content="A free SSC/HSC pathway planner for Bangladeshi students: subjects, group choice, university roadmap and deadlines — in Bangla and English."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#c21833">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shikha Path BD — SSC/HSC pathway planner</title>
+<meta name="description" content="A free SSC/HSC pathway planner for Bangladeshi students: subjects, group choice, GPA helper, study routine, university roadmap and deadlines — in Bangla and English. Works offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff5f5;color:#241114}
-header{background:linear-gradient(135deg,#8f0f22,#d7263d);color:#fff;padding:28px 18px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:#fff5f5;color:#241114;line-height:1.5}
+header{background:linear-gradient(135deg,#8f0f22,#c21833);color:#fff;padding:28px 18px}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-h1{margin:0 0 6px;font-size:clamp(28px,6vw,44px)} .sub{opacity:.92;max-width:720px;line-height:1.5}
+h1{margin:0 0 6px;font-size:clamp(28px,6vw,44px)}
+.sub{max-width:720px;margin:0}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-button,select,input,textarea{font:inherit;border-radius:12px;border:1px solid #e5b7bc;padding:11px 13px;background:#fff;color:#241114}
-button{background:#d7263d;color:#fff;border:0;cursor:pointer;font-weight:650}button.ghost{background:#fff;color:#a31226;border:1px solid #fff}
-button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #ffb3ba;outline-offset:2px}
-main{padding:22px 0 44px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{background:#fff;border:1px solid #f0d2d5;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(143,15,34,.07)}
-.card h2,.card h3{margin-top:0;color:#8f0f22}label{display:block;font-weight:650;margin:12px 0 6px}
-input,select,textarea{width:100%}textarea{min-height:86px;resize:vertical}
-.pill{display:inline-block;background:#ffe3e6;color:#8f0f22;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:2px}
-.muted{color:#6d5559;line-height:1.55}.warn{background:#fff7e6;border:1px solid #f2d492;border-radius:14px;padding:13px;line-height:1.55}
-.item{border-top:1px solid #f3dde0;padding:12px 0}.item:first-child{border-top:0}
-footer{padding:24px 0;color:#6d5559}img.preview{max-width:100%;border-radius:14px;margin-top:10px}
-@media(max-width:560px){header{padding:22px 14px}.card{padding:15px}}
-</style></head><body>
-<header><div class="wrap"><h1>Shikha Path BD</h1><p class="sub" id="subtitle">A free SSC/HSC pathway planner for Bangladeshi students: subjects, group choice, university roadmap and deadlines — in Bangla and English.</p>
-<div class="bar"><button class="ghost" id="langBtn" type="button">বাংলা / English</button></div></div></header>
-<main class="wrap">
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#8f0f22;padding:10px 14px;border-radius:0 0 12px 0;font-weight:700}
+.skip:focus{left:0}
+button,select,input{font:inherit;font-size:16px;border-radius:12px;border:1px solid #d99aa2;padding:11px 13px;background:#fff;color:#241114;min-height:44px}
+button{background:#c21833;color:#fff;border:0;cursor:pointer;font-weight:650}
+button.ghost{background:#fff;color:#8f0f22;border:1px solid #fff}
+button.secondary{background:#ffe3e6;color:#8f0f22}
+button.del{min-height:44px;min-width:44px;padding:6px 10px;background:#ffe3e6;color:#8f0f22}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #7a0c1e;outline-offset:2px}
+header button:focus-visible{outline-color:#fff;box-shadow:0 0 0 6px #7a0c1e}
+main{padding:22px 0 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+.card{background:#fff;border:1px solid #eec9cd;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(143,15,34,.07)}
+.card h2,.card h3{color:#8f0f22}
+.card h2{margin-top:0}
+label{display:block;font-weight:650;margin:12px 0 6px}
+input,select{width:100%}
+.pill{display:inline-block;background:#ffe3e6;color:#7a0c1e;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:2px}
+.muted{color:#5a3f45}
+.warn{background:#fff7e6;border:1px solid #e3bd6b;border-radius:14px;padding:13px}
+.error{color:#8f0f22;font-weight:650}
+.item{border-top:1px solid #f3dde0;padding:12px 0}
+.item:first-child{border-top:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.status{min-height:1.5em;color:#5a3f45}
+.plain{padding-left:20px}
+.gpa-head,.gpa-row{display:grid;grid-template-columns:1fr 92px 64px 44px;gap:8px;align-items:center;margin-bottom:8px}
+.gpa-head{font-weight:650;font-size:14px;color:#5a3f45}
+.gpa-row input{width:100%}
+.g-opt{display:flex;align-items:center;gap:6px;margin:0;font-weight:600;min-height:44px;cursor:pointer}
+.g-opt input{width:20px;height:20px;min-height:0}
+.gpa-big{font-size:34px;font-weight:800;color:#8f0f22}
+footer{padding:24px 16px;color:#5a3f45}
+@media(max-width:560px){
+  header{padding:22px 14px}
+  .card{padding:15px}
+  .gpa-head{display:none}
+  .gpa-row{grid-template-columns:1fr 84px 44px;grid-template-areas:"name marks remove" "opt opt opt";gap:6px}
+  .g-name{grid-area:name}.g-marks{grid-area:marks}.g-opt{grid-area:opt}.g-remove{grid-area:remove}
+  .row button{flex:1 1 auto}
+}
+@media(prefers-color-scheme:dark){
+  body{background:#1d0d10;color:#f7e8ea}
+  .card{background:#2a151a;border-color:#5a2b34}
+  .card h2,.card h3,.gpa-big,.error{color:#ffb3ba}
+  .muted,.status,.gpa-head,footer{color:#d8b7bd}
+  input,select{background:#2a151a;color:#f7e8ea;border-color:#7a4550}
+  button.secondary,button.del,.pill{background:#4a1f28;color:#ffd7dc}
+  .warn{background:#33270f;border-color:#8a6d2f}
+  .item{border-top-color:#5a2b34}
+  button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline-color:#ffb3ba}
+}
+@media print{
+  body{background:#fff}
+  header{background:#fff;color:#000;padding:10px 0}
+  .bar,.no-print,button,.gpa-head{display:none!important}
+  main{padding:0}
+  .grid{display:block}
+  .card{box-shadow:none;background:#fff;color:#000;border:1px solid #999;border-radius:8px;margin-bottom:14px;break-inside:avoid}
+  .card h2,.card h3,.gpa-big,.error,.muted,.status,footer{color:#000}
+  .pill{background:#eee;color:#000}
+  .warn{background:#fff;border-color:#999}
+  input,select{border:0;padding:2px}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to main content" data-bn="মূল অংশে যাও">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <h1>Shikha Path BD</h1>
+    <p class="sub" data-en="A free SSC/HSC pathway planner for Bangladeshi students: subjects, group choice, GPA helper, study routine, university roadmap and deadlines — in Bangla and English."
+       data-bn="বাংলাদেশের শিক্ষার্থীদের জন্য ফ্রি SSC/HSC পরিকল্পনা: বিষয়, বিভাগ, GPA হিসাব, পড়ার রুটিন, বিশ্ববিদ্যালয়ের রোডম্যাপ ও ডেডলাইন।">A free SSC/HSC pathway planner for Bangladeshi students: subjects, group choice, GPA helper, study routine, university roadmap and deadlines — in Bangla and English.</p>
+    <div class="bar"><button class="ghost" id="langBtn" type="button">বাংলা / English</button></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
 <section class="grid">
- <article class="card"><h2 data-en="Plan your path" data-bn="তোমার পথ ঠিক করো">Plan your path</h2>
- <label for="level" data-en="Class level" data-bn="শ্রেণি">Class level</label>
- <select id="level"><option value="ssc">SSC (Class 9-10)</option><option value="hsc">HSC (Class 11-12)</option></select>
- <label for="group" data-en="Group" data-bn="বিভাগ">Group</label>
- <select id="group"><option value="science">Science</option><option value="commerce">Business Studies</option><option value="arts">Humanities</option></select>
- <label for="goal" data-en="Future goal" data-bn="ভবিষ্যৎ লক্ষ্য">Future goal</label>
- <select id="goal"><option value="engineering">Engineering / CSE</option><option value="medical">Medical</option><option value="business">Business</option><option value="public">Public university / BCS</option></select>
- <p><button id="planBtn" type="button" data-en="Show my plan" data-bn="আমার পরিকল্পনা দেখাও">Show my plan</button></p>
- <div id="plan" aria-live="polite"></div></article>
- <article class="card"><h2 data-en="Deadline tracker" data-bn="ডেডলাইন ট্র্যাকার">Deadline tracker</h2>
- <label for="dTitle" data-en="Title" data-bn="শিরোনাম">Title</label><input id="dTitle" placeholder="SSC form fill-up">
- <label for="dDate" data-en="Date" data-bn="তারিখ">Date</label><input id="dDate" type="date">
- <p><button id="addDeadline" type="button" data-en="Add deadline" data-bn="ডেডলাইন যোগ করো">Add deadline</button></p>
- <div id="deadlines" aria-live="polite"></div>
- <p class="muted" data-en="Saved only in this browser. Always confirm dates from your board or college notice." data-bn="শুধু এই ব্রাউজারেই থাকে। তারিখ সবসময় বোর্ড বা কলেজের নোটিশ থেকে নিশ্চিত করো।">Saved only in this browser.</p></article>
-</section></main>
-<footer class="wrap">Built by Abu Sufian · Free · Works offline after first load · No account, no tracking.</footer>
-<script src="app.js"></script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
-</body></html>
+
+  <article class="card">
+    <h2 data-en="Plan your path" data-bn="তোমার পথ ঠিক করো">Plan your path</h2>
+    <div class="no-print">
+      <label for="level" data-en="Class level" data-bn="শ্রেণি">Class level</label>
+      <select id="level">
+        <option value="ssc" data-en="SSC (Class 9-10)" data-bn="SSC (নবম-দশম শ্রেণি)">SSC (Class 9-10)</option>
+        <option value="hsc" data-en="HSC (Class 11-12)" data-bn="HSC (একাদশ-দ্বাদশ শ্রেণি)">HSC (Class 11-12)</option>
+      </select>
+      <label for="group" data-en="Group" data-bn="বিভাগ">Group</label>
+      <select id="group">
+        <option value="science" data-en="Science" data-bn="বিজ্ঞান">Science</option>
+        <option value="commerce" data-en="Business Studies" data-bn="ব্যবসায় শিক্ষা">Business Studies</option>
+        <option value="arts" data-en="Humanities" data-bn="মানবিক">Humanities</option>
+      </select>
+      <label for="goal" data-en="Future goal" data-bn="ভবিষ্যৎ লক্ষ্য">Future goal</label>
+      <select id="goal">
+        <option value="engineering" data-en="Engineering / CSE" data-bn="ইঞ্জিনিয়ারিং / CSE">Engineering / CSE</option>
+        <option value="medical" data-en="Medical" data-bn="মেডিকেল">Medical</option>
+        <option value="business" data-en="Business" data-bn="ব্যবসা">Business</option>
+        <option value="public" data-en="Public university / BCS" data-bn="পাবলিক বিশ্ববিদ্যালয় / BCS">Public university / BCS</option>
+      </select>
+      <div class="row">
+        <button id="planBtn" type="button" data-en="Show my plan" data-bn="আমার পরিকল্পনা দেখাও">Show my plan</button>
+        <button id="copyPlan" type="button" class="secondary" data-en="Copy plan" data-bn="পরিকল্পনা কপি করো">Copy plan</button>
+        <button id="printBtn" type="button" class="secondary" data-en="Print / save PDF" data-bn="প্রিন্ট / PDF রাখো">Print / save PDF</button>
+      </div>
+      <p class="status" id="planStatus" aria-live="polite"></p>
+    </div>
+    <div id="plan" aria-live="polite"></div>
+  </article>
+
+  <article class="card">
+    <h2 data-en="GPA helper" data-bn="GPA হিসাব">GPA helper</h2>
+    <p class="warn" data-en="Simple board rule: 80+ = A+ (5.00), 70+ = A (4.00), 60+ = A- (3.50), 50+ = B (3.00), 40+ = C (2.00), 33+ = D (1.00), below 33 = F. For the 4th (optional) subject, only the part above 2.00 is added as bonus — GP 5.00 gives +3.00 bonus, GP 3.00 gives +1.00. Then divide by the number of main subjects. GPA never goes above 5.00. This is a simplified helper; combined subjects and board rules can change the real result."
+       data-bn="সহজ বোর্ড নিয়ম: ৮০+ = A+ (৫.০০), ৭০+ = A (৪.০০), ৬০+ = A- (৩.৫০), ৫০+ = B (৩.০০), ৪০+ = C (২.০০), ৩৩+ = D (১.০০), ৩৩-এর কম = F। ৪র্থ (ঐচ্ছিক) বিষয়ে শুধু ২.০০-এর উপরের অংশ বোনাস হিসেবে যোগ হয় — GP ৫.০০ হলে বোনাস +৩.০০, GP ৩.০০ হলে +১.০০। তারপর মূল বিষয়ের সংখ্যা দিয়ে ভাগ হয়। GPA কখনো ৫.০০-এর বেশি হয় না। এটা সহজ হিসাব; যুক্ত বিষয় ও বোর্ডের নিয়মে আসল ফল বদলাতে পারে।">Simple board rule: 80+ = A+ (5.00), 70+ = A (4.00), 60+ = A- (3.50), 50+ = B (3.00), 40+ = C (2.00), 33+ = D (1.00), below 33 = F. For the 4th (optional) subject, only the part above 2.00 is added as bonus. Then divide by the number of main subjects. GPA never goes above 5.00. This is a simplified helper; combined subjects and board rules can change the real result.</p>
+    <div class="gpa-head" aria-hidden="true">
+      <span data-en="Subject" data-bn="বিষয়">Subject</span>
+      <span data-en="Marks" data-bn="নম্বর">Marks</span>
+      <span data-en="4th?" data-bn="৪র্থ?">4th?</span><span></span>
+    </div>
+    <div id="gpaRows"></div>
+    <div class="row no-print">
+      <button id="loadSubjects" type="button" class="secondary" data-en="Load my subjects" data-bn="আমার বিষয়গুলো আনো">Load my subjects</button>
+      <button id="addSubject" type="button" class="secondary" data-en="Add subject" data-bn="বিষয় যোগ করো">Add subject</button>
+      <button id="calcGpa" type="button" data-en="Calculate GPA" data-bn="GPA হিসাব করো">Calculate GPA</button>
+      <button id="copyGpa" type="button" class="secondary" data-en="Copy result" data-bn="ফল কপি করো">Copy result</button>
+    </div>
+    <p class="status" id="gpaStatus" aria-live="polite"></p>
+    <div id="gpaResult" aria-live="polite"></div>
+  </article>
+
+  <article class="card">
+    <h2 data-en="Study routine" data-bn="পড়ার রুটিন">Study routine</h2>
+    <p class="muted" data-en="Uses your class level and group above. Harder subjects come more often, Friday stays light for revision."
+       data-bn="উপরে বেছে নেওয়া শ্রেণি আর বিভাগ দিয়ে বানায়। কঠিন বিষয় বেশি আসে, শুক্রবার revision-এর জন্য হালকা থাকে।">Uses your class level and group above. Harder subjects come more often, Friday stays light for revision.</p>
+    <div class="no-print">
+      <label for="hours" data-en="Study hours per day" data-bn="প্রতিদিন কত ঘণ্টা পড়বে">Study hours per day</label>
+      <select id="hours">
+        <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
+        <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+      </select>
+      <div class="row">
+        <button id="routineBtn" type="button" data-en="Make my routine" data-bn="আমার রুটিন বানাও">Make my routine</button>
+        <button id="copyRoutine" type="button" class="secondary" data-en="Copy routine" data-bn="রুটিন কপি করো">Copy routine</button>
+      </div>
+      <p class="status" id="routineStatus" aria-live="polite"></p>
+    </div>
+    <div id="routine" aria-live="polite"></div>
+  </article>
+
+  <article class="card">
+    <h2 data-en="Deadline tracker" data-bn="ডেডলাইন ট্র্যাকার">Deadline tracker</h2>
+    <div class="no-print">
+      <label for="dTitle" data-en="Title" data-bn="শিরোনাম">Title</label>
+      <input id="dTitle" maxlength="120" data-en-ph="SSC form fill-up" data-bn-ph="SSC ফর্ম পূরণ" placeholder="SSC form fill-up">
+      <label for="dDate" data-en="Date" data-bn="তারিখ">Date</label>
+      <input id="dDate" type="date">
+      <p class="error" id="dError" role="alert" hidden></p>
+      <div class="row">
+        <button id="addDeadline" type="button" data-en="Add deadline" data-bn="ডেডলাইন যোগ করো">Add deadline</button>
+      </div>
+    </div>
+    <div id="deadlines" aria-live="polite"></div>
+    <p class="muted" data-en="Saved only in this browser. Always confirm dates from your board or college notice."
+       data-bn="শুধু এই ব্রাউজারেই থাকে। তারিখ সবসময় বোর্ড বা কলেজের নোটিশ থেকে নিশ্চিত করো।">Saved only in this browser. Always confirm dates from your board or college notice.</p>
+  </article>
+
+</section>
+</main>
+
+<footer class="wrap" data-en="Built by Abu Sufian · Free · Works offline after first load · No account, no tracking."
+        data-bn="বানিয়েছেন আবু সুফিয়ান · ফ্রি · প্রথমবার লোডের পর অফলাইনেও চলে · কোনো অ্যাকাউন্ট নেই, tracking নেই।">Built by Abu Sufian · Free · Works offline after first load · No account, no tracking.</footer>
+
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
